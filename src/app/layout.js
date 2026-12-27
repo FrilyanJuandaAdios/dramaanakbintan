@@ -1,39 +1,22 @@
-import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
+const sans = Schibsted_Grotesk({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
 
 export const metadata = {
-  title: "Drama Anak Bintan",
+  metadataBase: new URL("https://www.adabproductions.com"),
+  title: { default: "ADAB Productions: film dari Bintan", template: "%s | ADAB Productions" },
   description:
-    "Studio film kreatif yang memperkenalkan lokasi-lokasi indah di Bintan.",
+    "Rumah produksi film dari Bintan. Kirim ceritamu, dukung film yang sedang dibuat, dan tonton karya kami.",
+  openGraph: { siteName: "ADAB Productions", locale: "id_ID", type: "website", images: ["/img/og.jpg"] },
 };
+
+export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} antialiased`}
-      >
-        <Navbar />
-        {children}
-      </body>
+    <html lang="id" className={sans.variable}>
+      <body>{children}</body>
     </html>
   );
 }

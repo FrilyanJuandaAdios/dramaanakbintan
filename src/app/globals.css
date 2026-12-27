@@ -1,73 +1,38 @@
-@import "swiper/css";
-@import "swiper/css/navigation";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply bg-white font-sans text-[17px] leading-[1.55] text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #ff5151; outline-offset: 3px; border-radius: 4px; }
+  input, textarea, select, button { font: inherit; }
 }
 
-/* Glassmorphism Utility */
-.glass {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-6; }
+  .section { @apply py-20 sm:py-28; }
+  .h-page { @apply text-[clamp(2.5rem,7vw,5.25rem)] font-black leading-none tracking-[-0.035em]; }
+  .h-sec { @apply text-[clamp(2rem,4vw,3rem)] font-black leading-[1.06] tracking-[-0.025em]; }
+  .h-item { @apply text-[1.375rem] font-bold leading-tight tracking-[-0.01em]; }
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center rounded-md px-6 py-3 text-center font-bold leading-tight transition-colors; }
+  .btn-seat { @apply bg-seat text-ink hover:bg-[#ff7070]; }
+  .btn-line { @apply shadow-[inset_0_0_0_2px_currentColor] hover:bg-ink hover:text-white; }
+  .btn-line-dark { @apply text-white shadow-[inset_0_0_0_2px_currentColor] hover:bg-white hover:text-ink; }
+  .link { @apply font-bold underline decoration-seat decoration-2 underline-offset-[6px] hover:decoration-4; }
+  .field { @apply block w-full rounded-md border border-[#8a8a8a] bg-white px-4 py-3 text-[17px] text-ink placeholder:text-[#767676] focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink; }
+  .label { @apply mb-2 block font-bold; }
 }
 
-.glass-text {
-  color: transparent;
-  background: rgba(255, 255, 255, 0.3);
-  -webkit-background-clip: text;
-  background-clip: text;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-}
+/* Geser tanpa scrollbar, untuk layar bioskop di beranda */
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
 
-.blur-text {
-  color: rgba(255, 255, 255, 0.6); /* semi transparan putih */
-  backdrop-filter: blur(10px); /* efek blur di belakang huruf */
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.main-container {
-  height: 100vh;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-}
-
-.section {
-  scroll-snap-align: start;
-  height: 100vh;
-}
-
-/* ── Layla page ── */
-.font-cinema {
-  font-family: var(--font-cormorant), Georgia, serif;
-}
-
-.film-grain {
-  pointer-events: none;
-  position: fixed;
-  inset: -50%;
-  z-index: 40;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: film-grain 0.8s steps(6) infinite;
-}
-
-@keyframes film-grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-5%, 3%); }
-  40% { transform: translate(3%, -6%); }
-  60% { transform: translate(-3%, 5%); }
-  80% { transform: translate(6%, -2%); }
-  100% { transform: translate(0, 0); }
-}
+.my-seat { animation: my-seat 1.4s ease-in-out infinite alternate; }
+@keyframes my-seat { to { opacity: 0.45; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-grain { animation: none; }
+  html { scroll-behavior: auto; }
+  .my-seat { animation: none; }
 }

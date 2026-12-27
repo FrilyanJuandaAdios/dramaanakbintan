@@ -1,4 +1,4 @@
-// Seluruh konten halaman /layla. Sumber: LaylaProposal.pdf
+// Cerita, tim, dan jadwal film Layla (dipakai di /film/layla). Sumber: LaylaProposal.pdf
 
 export const hook =
   "Ketika seseorang yang dicintai pergi tanpa sempat menceritakan lukanya, seberapa jauh kita akan mencari kebenaran yang ia tinggalkan?";
@@ -56,7 +56,7 @@ export const whyItMatters = {
 export const director = {
   role: "Director & Cinematographer",
   name: "Frilyan Juanda Adios",
-  photo: "/Layla/Juanda.png",
+  photo: "/img/tim/layla-juanda.webp",
   bio: [
     "Frilyan Juanda Adios merupakan seorang pegiat film yang aktif dalam bidang penyutradaraan dan sinematografi. Memiliki ketertarikan terhadap proses kreatif dan visual storytelling, Frilyan terlibat dalam mengembangkan sebuah cerita menjadi karya visual yang memiliki karakter dan identitas tersendiri.",
     "Dalam film LAYLA, Frilyan berperan sebagai Sutradara dan Director of Photography (DOP). Sebagai sutradara, ia bertanggung jawab mengarahkan keseluruhan proses kreatif dan memastikan visi cerita dapat tersampaikan dengan baik. Sementara sebagai DOP, ia menangani aspek visual seperti komposisi gambar, pencahayaan, serta bahasa visual yang mendukung suasana dan emosi dalam film.",
@@ -68,7 +68,7 @@ export const producers = [
   {
     role: "Producer",
     name: "Tahani Vidra Putri",
-    photo: "/Layla/Tahani.png",
+    photo: "/img/tim/layla-tahani.webp",
     bio: [
       "Tahani Vidra Putri merupakan seorang pegiat film yang aktif dalam bidang produksi dan pengembangan karya kreatif. Memiliki ketertarikan terhadap dunia perfilman, Tahani terlibat dalam mengelola berbagai kebutuhan produksi serta mendukung proses kreatif agar sebuah karya dapat berjalan sesuai dengan visi yang telah ditentukan.",
       "Dalam film LAYLA, Tahani berperan sebagai Producer, yang bertanggung jawab dalam mengoordinasikan kebutuhan produksi, mengatur jalannya proses kerja tim, serta memastikan setiap tahapan produksi dapat terlaksana secara terarah dan efektif.",
@@ -79,7 +79,7 @@ export const producers = [
     role: "Co-Producer",
     alsoRoles: "Script Writer · Line Producer · Actor",
     name: "Rafly Safriansyah",
-    photo: "/Layla/Kynaz.png",
+    photo: "/img/tim/layla-rafly.webp",
     bio: [
       "Rafly Safriansyah merupakan seorang pegiat film yang aktif dalam pengembangan karya, baik di balik layar maupun di depan kamera. Memiliki ketertarikan pada dunia penulisan skenario, produksi film, manajemen talent, dan seni peran, Rafly terbiasa terlibat dalam berbagai proses kreatif mulai dari pengembangan cerita hingga pelaksanaan produksi.",
       "Dalam film LAYLA, Rafly berperan sebagai Script Writer, Line Producer, sekaligus Actor, dengan tanggung jawab dalam mengembangkan cerita, mengatur kebutuhan produksi, serta terlibat langsung dalam proses pemeranan karakter.",
@@ -233,13 +233,3 @@ export const crew = [
   // TODO: isi jabatan Muhammad Yusuf, baris ini tidak tampil selama role masih kosong
   { role: "", names: ["Muhammad Yusuf"] },
 ];
-
-// Status baris jadwal relatif terhadap tanggal `now` (WIB): "done" | "current" | "upcoming"
-export function getScheduleStatus(item, now) {
-  if (!now) return "upcoming";
-  const start = new Date(`${item.start}T00:00:00+07:00`);
-  const end = new Date(`${item.end}T23:59:59+07:00`);
-  if (now > end) return "done";
-  if (now >= start) return "current";
-  return "upcoming";
-}
